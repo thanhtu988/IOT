@@ -1,0 +1,1 @@
+return {ket_qua: msg.irrigation_result, delta_d_mm: msg.delta_d_mm, delta_soil: msg.delta_soil};
