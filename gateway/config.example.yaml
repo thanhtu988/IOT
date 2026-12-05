@@ -7,7 +7,7 @@ coreiot:
   gateway_token: "DAN_TOKEN_GATEWAY_VAO_DAY"   # device SI-Gateway (bat co "Is gateway")
   devices:
     sensor: SI-Sensor        # device con dai dien Node A (YoloUNO)
-    actuator: SI-Actuator    # device con dai dien Node B (Yolo:Bit)
+    actuator: SI-Actuator    # device con dai dien Node B (YoloUNO)
   profiles:
     sensor: SI_Sensor
     actuator: SI_Actuator

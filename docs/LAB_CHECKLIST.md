@@ -1,8 +1,8 @@
 # Checklist lên lab
 
 ## Tuần 1 — thử ba rủi ro lớn nhất trước (đặc tả 11.3)
-- [ ] Hỏi thầy 5 câu ở mục 2.2 (quan trọng nhất: dùng Yolo:Bit làm Node B). Không đồng ý → phương án dự phòng mục 9.
-- [ ] **Yolo:Bit:** xin phép nạp Arduino, hỏi cách khôi phục firmware OhStem. Nạp `tools/do_chan`, dò chân, điền `pins.h` và `docs/wiring.md`.
+- [ ] Hỏi thầy các câu ở mục 2.2; báo thầy Node B đã đổi từ Yolo:Bit sang YoloUNO thứ hai.
+- [x] **Node B YoloUNO:** nạp `firmware/node_b_yolouno`, chân relay theo `pins.h`, ghi `docs/wiring.md` (05/12/2026).
 - [ ] Relay Node B không nhá khi cấp nguồn / reset (chưa nối bơm).
 - [ ] **ESP-NOW cùng lúc Wi-Fi + webserver:** hai log in cùng `kenh N`; bấm bơm trên web Node A → Node B relay kêu; log `Gui lai lan ...` khi che anten / rút nguồn Node B.
 - [ ] **OTA qua HTTP** bằng token device con SI-Sensor (coreiot/README.md mục OTA). Không tải được → hỏi thầy ngay.
@@ -12,11 +12,15 @@
 ## Bring-up từng phần
 1. `firmware/node_a_yolouno`: chép `secrets.example.h` → `secrets.h`, điền Wi-Fi + token SI-Sensor. `pio run -t upload`, `pio device monitor`:
    thấy `[SENSE] ... DHT20 OK`, `[WIFI] IP ... kenh N`, `[ESPNOW] MAC Node A = ...`, `[WEB] Webserver cong 80`, dòng `{"t":"data",...}` mỗi 10 s.
-2. `firmware/node_b_yolobit`: chép `secrets.h`, điền `pins.h`. Upload, thấy `[ESPNOW] MAC Node B`, `kenh N` trùng Node A, LED xanh lá.
-3. Đóng monitor, chạy `python tools/node_a_cli.py COM5 readNow`, `water --sec 2`, `fan on`, `bench -n 50`.
+2. `firmware/node_b_yolouno`: chép `secrets.example.h` → `secrets.h`, điền cùng Wi-Fi và `PEER_MAC` = MAC Node A. Upload,
+   thấy `Ly do khoi dong: ...`, `WiFi OK, kenh N` trùng Node A, `Node B MAC ..., kenh N` mỗi 10 s.
+3. Đóng monitor, chạy `python tools/node_a_cli.py COM7 readNow`, `water --sec 2`, `fan on`, `bench -n 50`
+   (Python của PlatformIO có sẵn `pyserial`: `%USERPROFILE%\.platformio\penv\Scripts\python.exe`).
 4. Gateway: `cd gateway && python main.py -c config.yaml`, mở http://localhost:8080 và /events.
 
 ## Kịch bản bắt buộc (đặc tả mục 10)
+> Đã thử 05/12/2026 trên 2 board thật, Gateway offline, đất và bồn **giả lập** (lệnh `sim`): Node B mất → Gateway báo
+> offline sau 24 s; siêu âm mất phản hồi → `SENSOR_FAULT`; bồn cạn → từ chối bơm. Vẫn phải làm lại với cảm biến thật và CoreIOT.
 - [ ] Mất Internet: rút WAN của router, giữ Wi-Fi nội bộ → CoreIOT không điều khiển được → bơm từ web Node A (T07).
 - [ ] Ngắt nguồn Node B → sau 15 s Gateway báo SI-Actuator offline.
 - [ ] Rút siêu âm → `SENSOR_FAULT`, không treo.
